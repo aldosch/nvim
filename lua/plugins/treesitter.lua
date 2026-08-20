@@ -1,65 +1,63 @@
 return {
   "nvim-treesitter/nvim-treesitter",
-  dependencies = { "nvim-treesitter/nvim-treesitter-textobjects" },
+  branch = "main",
+  lazy = false,
   build = ":TSUpdate",
   config = function()
-    require("nvim-treesitter.configs").setup({
-      ensure_installed = {
-        "lua", "vim", "vimdoc", "query",
-        "javascript", "typescript", "tsx", "json",
-        "html", "css", "markdown", "markdown_inline", "bash",
-        "python", "rust", "go", "yaml", "nix"
-      },
+    require("nvim-treesitter").setup()
 
-      highlight = {
-        enable = true,
-      },
+    local parsers = {
+      "lua", "vim", "vimdoc", "query",
+      "javascript", "typescript", "tsx", "json",
+      "html", "css", "markdown", "markdown_inline", "bash",
+      "python", "rust", "go", "yaml", "nix",
+    }
 
-      indent = { enable = true },
+    local install = require("nvim-treesitter").install(parsers)
+    if #vim.api.nvim_list_uis() == 0 then
+      install:wait(300000)
+    end
 
-      incremental_selection = {
-        enable = true,
-        keymaps = {
-          init_selection = "<C-space>",
-          node_incremental = "<C-space>",
-          node_decremental = "<C-backspace>",
-        },
-      },
-
-      textobjects = {
-        select = {
-          enable = true,
-          lookahead = true,
-          keymaps = {
-            ["af"] = "@function.outer",
-            ["if"] = "@function.inner",
-            ["ac"] = "@class.outer",
-            ["ic"] = "@class.inner",
-            ["aa"] = "@parameter.outer",
-            ["ia"] = "@parameter.inner",
-          },
-        },
-        move = {
-          enable = true,
-          set_jumps = true,
-          goto_next_start = {
-            ["]m"] = "@function.outer",
-            ["]]"] = "@class.outer",
-          },
-          goto_next_end = {
-            ["]M"] = "@function.outer",
-            ["]["] = "@class.outer",
-          },
-          goto_previous_start = {
-            ["[m"] = "@function.outer",
-            ["[["] = "@class.outer",
-          },
-          goto_previous_end = {
-            ["[M"] = "@function.outer",
-            ["[]"] = "@class.outer",
-          },
-        },
-      },
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "*",
+      callback = function()
+        if pcall(vim.treesitter.start) then
+          vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
+      end,
+      desc = "Start treesitter highlighting and indentation",
     })
+
+    local function select_range(sr, sc, er, ec)
+      vim.api.nvim_win_set_cursor(0, { sr + 1, sc })
+      vim.cmd("normal! v")
+      vim.api.nvim_win_set_cursor(0, { er + 1, math.max(0, ec - 1) })
+    end
+
+    vim.keymap.set("n", "<C-space>", function()
+      local node = vim.treesitter.get_node()
+      if not node then return end
+      select_range(node:range())
+    end, { desc = "Init treesitter selection" })
+
+    vim.keymap.set("v", "<C-space>", function()
+      local node = vim.treesitter.get_node()
+      if not node then return end
+      local parent = node:parent()
+      if parent then
+        select_range(parent:range())
+      end
+    end, { desc = "Expand selection to parent node" })
+
+    vim.keymap.set("v", "<C-backspace>", function()
+      local node = vim.treesitter.get_node()
+      if not node then return end
+      for child in node:iter_children() do
+        if child and child:named() then
+          select_range(child:range())
+          return
+        end
+      end
+    end, { desc = "Shrink selection to child node" })
   end,
 }

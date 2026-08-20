@@ -14,6 +14,7 @@ return {
 	require("plugins.neoclip"),
 	require("plugins.neoscroll"),
 	require("plugins.nvim-treesitter-context"),
+	require("plugins.nvim-treesitter-textobjects"),
 	require("plugins.nvim-ts-autotag"),
 	require("plugins.nvim-ufo"),
 	require("plugins.oil"),
@@ -24,6 +25,7 @@ return {
 	require("plugins.todo-comments"),
 	require("plugins.treesitter"),
 	require("plugins.undo-glow"),
+	require("plugins.visual-multi"),
 	require("plugins.visual-whitespace"),
 	require("plugins.which-key"),
 }

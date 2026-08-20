@@ -19,7 +19,7 @@ return {
       automatic_installation = true,
     })
     require("mason-conform").setup({
-      ensure_installed = { "stylua", "prettier" },
+      ensure_installed = { "stylua", "prettier", "biome" },
       automatic_installation = true,
     })
   end,
