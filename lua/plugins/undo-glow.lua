@@ -1,5 +1,7 @@
 return {
   "y3owk1n/undo-glow.nvim",
+  -- Pure visual effect on undo/redo; safe to load right after the UI appears.
+  event = "VeryLazy",
   config = function()
     require("undo-glow").setup({
       -- Optional configuration

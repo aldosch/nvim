@@ -1,5 +1,7 @@
 return {
   "ray-x/sad.nvim",
+  -- Only used when the :Sad command is run (its only entry point).
+  cmd = "Sad",
   dependencies = { "ray-x/guihua.lua", run = "cd lua/fzy && make" },
   config = function()
     require("sad").setup({

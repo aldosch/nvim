@@ -1,5 +1,8 @@
 return {
   "karb94/neoscroll.nvim",
+  -- Smooth scrolling only matters once you scroll; VeryLazy fires right after
+  -- the UI is drawn so no startup cost and no functional gap.
+  event = "VeryLazy",
   config = function()
     require("neoscroll").setup({
       hide_cursor = true,

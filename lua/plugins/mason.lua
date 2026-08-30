@@ -1,5 +1,10 @@
 return {
   "williamboman/mason.nvim",
+  -- Deliberately eager. mason.setup() prepends ~/.local/share/nvim/mason/bin
+  -- to vim.env.PATH, and the LSP/formatter binaries (lua-language-server,
+  -- typescript-language-server, emmet-ls, stylua, prettier, biome) exist ONLY
+  -- there, not on the system PATH. Lazy-loading this silently breaks LSP.
+  -- Setup is ~7ms, which is not worth the breakage.
   dependencies = {
     "williamboman/mason-lspconfig.nvim",
     "zapling/mason-conform.nvim",

@@ -1,6 +1,7 @@
 return {
   "nvim-telescope/telescope.nvim",
   tag = "0.1.8",
+  cmd = "Telescope",
   dependencies = {
     "nvim-lua/plenary.nvim",
     "nvim-tree/nvim-web-devicons",
@@ -86,6 +87,9 @@ return {
     })
 
     telescope.load_extension("fzf")
-    telescope.load_extension("neoclip")
+    -- neoclip loads on VeryLazy, so it is normally already present by the time
+    -- telescope is invoked. pcall keeps a first-Telescope-before-VeryLazy race
+    -- from breaking every picker.
+    pcall(telescope.load_extension, "neoclip")
   end,
 }

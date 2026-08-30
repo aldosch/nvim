@@ -1,8 +1,11 @@
 return {
   "AckslD/nvim-neoclip.lua",
-  dependencies = {
-    {"nvim-telescope/telescope.nvim"}
-  },
+  -- Must be running to record yank history, but nothing needs it during
+  -- startup. VeryLazy loads it right after the UI is drawn.
+  -- Telescope is deliberately NOT a dependency here: neoclip core only records
+  -- yanks, and pulling telescope in would defeat its cmd-based lazy loading.
+  -- The picker is registered by telescope's own load_extension("neoclip").
+  event = "VeryLazy",
   config = function()
     require('neoclip').setup({
       history = 1000,

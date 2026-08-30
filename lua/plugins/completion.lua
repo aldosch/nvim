@@ -1,5 +1,8 @@
 return {
   "hrsh7th/nvim-cmp",
+  -- Completion is only needed once you start typing. CmdlineEnter covers the
+  -- ':' and '/' cmdline sources configured at the bottom of this file.
+  event = { "InsertEnter", "CmdlineEnter" },
   dependencies = {
     "hrsh7th/cmp-nvim-lsp",
     "hrsh7th/cmp-buffer",

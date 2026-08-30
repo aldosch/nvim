@@ -1,5 +1,7 @@
 return {
   "sphamba/smear-cursor.nvim",
+  -- Pure visual effect; safe to load right after the UI appears.
+  event = "VeryLazy",
   opts = {
     -- Smear cursor color
     cursor_color = "#d3c6aa",
