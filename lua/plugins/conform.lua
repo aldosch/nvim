@@ -17,7 +17,8 @@ return {
         jsonc = web,
         html = web,
         css = web,
-        markdown = web,
+        markdown = { "prettier_md" },
+        ["markdown.mdx"] = { "prettier_md" },
       },
       default_format_opts = {
         lsp_format = "fallback",
@@ -42,6 +43,13 @@ return {
         },
         prettier = {
           require_cwd = true,
+        },
+        -- Markdown/mdx: use the global prettier regardless of project, so
+        -- saving works outside JS projects too (web chain requires a local
+        -- config and errors on save otherwise).
+        prettier_md = {
+          command = "prettier",
+          args = { "--stdin-filepath", "$FILENAME" },
         },
       },
     })
