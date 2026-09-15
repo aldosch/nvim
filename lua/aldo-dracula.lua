@@ -27,10 +27,10 @@ vim.opt.termguicolors = true
 vim.o.background = "dark"
 
 -- Normal text and UI
-vim.api.nvim_set_hl(0, "Normal",         { fg = palette.fg, bg = palette.bg })
+vim.api.nvim_set_hl(0, "Normal",         { fg = palette.fg, bg = "NONE" })
 vim.api.nvim_set_hl(0, "CursorLine",     { bg = palette.black })
 vim.api.nvim_set_hl(0, "Visual",         { fg = palette.selection_fg, bg = palette.selection_bg })
-vim.api.nvim_set_hl(0, "LineNr",         { fg = palette.bright_black, bg = palette.bg })
+vim.api.nvim_set_hl(0, "LineNr",         { fg = palette.bright_black, bg = "NONE" })
 vim.api.nvim_set_hl(0, "CursorLineNr",   { fg = palette.yellow, bg = palette.black, bold = true })
 vim.api.nvim_set_hl(0, "VertSplit",      { fg = palette.black })
 vim.api.nvim_set_hl(0, "StatusLine",     { fg = palette.fg, bg = palette.black })
@@ -54,11 +54,11 @@ vim.api.nvim_set_hl(0, "Special",        { fg = palette.cyan })
 vim.api.nvim_set_hl(0, "Todo",           { fg = palette.yellow, bg = palette.bright_black, bold = true })
 
 -- Diagnostics and Git
-vim.api.nvim_set_hl(0, "Error",          { fg = palette.red, bg = palette.bg, bold = true })
-vim.api.nvim_set_hl(0, "WarningMsg",     { fg = palette.yellow, bg = palette.bg, bold = true })
-vim.api.nvim_set_hl(0, "DiffAdd",        { fg = palette.green, bg = palette.bg })
-vim.api.nvim_set_hl(0, "DiffChange",     { fg = palette.yellow, bg = palette.bg })
-vim.api.nvim_set_hl(0, "DiffDelete",     { fg = palette.red, bg = palette.bg })
+vim.api.nvim_set_hl(0, "Error",          { fg = palette.red, bg = "NONE", bold = true })
+vim.api.nvim_set_hl(0, "WarningMsg",     { fg = palette.yellow, bg = "NONE", bold = true })
+vim.api.nvim_set_hl(0, "DiffAdd",        { fg = palette.green, bg = "NONE" })
+vim.api.nvim_set_hl(0, "DiffChange",     { fg = palette.yellow, bg = "NONE" })
+vim.api.nvim_set_hl(0, "DiffDelete",     { fg = palette.red, bg = "NONE" })
 vim.api.nvim_set_hl(0, "DiffText",       { fg = palette.fg, bg = palette.bright_black })
 
 -- Cursor (GUI only)  
