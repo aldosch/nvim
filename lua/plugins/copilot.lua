@@ -39,7 +39,11 @@ return {
         cvs = false,
         ["."] = false,
       },
-      copilot_node_command = vim.fn.expand("~/.local/share/fnm/node-versions/v24.7.0/installation/bin/node"),
+      -- Resolve node via the fnm default alias (follows version updates); fall
+      -- back to PATH so this survives fnm version changes and non-fnm hosts.
+      copilot_node_command = vim.fn.expand("~/.local/share/fnm/aliases/default/bin/node") ~= ""
+          and vim.fn.expand("~/.local/share/fnm/aliases/default/bin/node")
+        or vim.fn.exepath("node"),
       server_opts_overrides = {},
     })
   end,
