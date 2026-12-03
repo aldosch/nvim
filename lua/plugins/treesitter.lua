@@ -6,6 +6,40 @@ return {
   config = function()
     require("nvim-treesitter").setup()
 
+    -- Self-heal dangling query symlinks in the install dir.
+    -- nvim-treesitter symlinks site/queries/<lang> to absolute paths inside
+    -- the plugin dir. When ~/.local/share/nvim is carried to a machine with
+    -- a different home, those absolute targets stop resolving and every
+    -- affected language silently loses treesitter highlighting
+    -- (vim.treesitter.start() fails; buffers fall back to legacy syntax).
+    -- Upstream never re-links them: needs_update() short-circuits on the
+    -- parser revision, which still matches.
+    local function repair_query_symlinks()
+      local queries_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "site", "queries")
+      local src_root = vim.fn.fnamemodify(
+        vim.api.nvim_get_runtime_file("lua/nvim-treesitter/config.lua", false)[1] or "",
+        ":h:h:h"
+      )
+      if src_root == "" or not vim.uv.fs_stat(queries_dir) then
+        return
+      end
+      for name in vim.fs.dir(queries_dir) do
+        local link = vim.fs.joinpath(queries_dir, name)
+        local src = vim.fs.joinpath(src_root, "runtime", "queries", name)
+        -- fs_stat follows the link: nil means it dangles.
+        if not vim.uv.fs_stat(link) and vim.uv.fs_stat(src) then
+          vim.uv.fs_unlink(link)
+          vim.uv.fs_symlink(src, link, { dir = true })
+          vim.notify(
+            ("nvim-treesitter: repaired dangling query symlink for %s"):format(name),
+            vim.log.levels.WARN
+          )
+        end
+      end
+    end
+
+    repair_query_symlinks()
+
     local parsers = {
       "lua", "vim", "vimdoc", "query",
       "javascript", "typescript", "tsx", "json",
